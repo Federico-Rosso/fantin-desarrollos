@@ -9,7 +9,7 @@ export const desarrollos = [
     videoId: 'pcpiAyX2E5A',
     nombre: 'Fincas Ros',
     ubicacion: 'Ibarlucea',
-    dimensiones: 'Lotes de 360 a 550 m²',
+    dimensiones: 'Lotes de 300 a 600 m²',
     lifecycle: 'activo',
     badge: 'Pre-venta Etapa 1',
     ubicacionTitulo: 'Una ubicación con futuro y proyección',
@@ -17,14 +17,14 @@ export const desarrollos = [
     logo: '/logos/fincas-ros.webp',
     logoCard: '/logos/fincas-ros-iso.png',
     subtituloHero:
-      'Un nuevo loteo residencial en Ibarlucea pensado para una vida tranquila y conectada. Lotes desde 360 m² con infraestructura de primera calidad y servicios exclusivos para tu futuro hogar.',
+      'Un nuevo loteo residencial en Ibarlucea pensado para una vida tranquila y conectada. Lotes desde 300 m² con infraestructura de primera calidad y servicios exclusivos para tu futuro hogar.',
     descripcion:
       'Nuevo loteo residencial en Ibarlucea, pensado para una vida tranquila y conectada, con infraestructura completa y entorno natural cuidado.',
     fichaTecnica: [
       { label: 'Localidad', value: 'Ibarlucea' },
       { label: 'Etapa comercial', value: 'Pre-venta exclusiva' },
-      { label: 'Dimensiones', value: 'Lotes de 360 a 550 m²' },
-      { label: 'Posesión', value: 'En 18 meses', accent: true },
+      { label: 'Dimensiones', value: 'Lotes de 300 a 600 m²' },
+      { label: 'Posesión', value: 'En 14 a 18 meses', accent: true },
     ],
     avance: 35,
     avanceDescripcion:
@@ -85,11 +85,11 @@ export const desarrollos = [
     imagen: '/fincas-rosedal/dji-0021.webp',
     logo: '/logos/fincas-rosedal.png',
     logoCard: '/logos/fincas-rosedal-iso.png',
-    tagline: 'Vida de pueblo, a 5 minutos de la gran ciudad.',
+    tagline: 'Vida de pueblo, a 15 minutos de la gran ciudad.',
     subtituloHero:
-      'A solo 5 minutos de Rosario, y cerca de Funes también. Las Fincas del Rosedal combina la tranquilidad absoluta del entorno natural con la comodidad urbana de primer nivel',
+      'A 15 minutos de Rosario y a 5 minutos de Funes. Las Fincas del Rosedal combina la tranquilidad absoluta del entorno natural con la comodidad urbana de primer nivel',
     descripcion:
-      'A solo 5 minutos de Rosario, y cerca de Funes también. Las Fincas del Rosedal combina la tranquilidad absoluta del entorno natural con la comodidad urbana de primer nivel.',
+      'A 15 minutos de Rosario y a 5 minutos de Funes. Las Fincas del Rosedal combina la tranquilidad absoluta del entorno natural con la comodidad urbana de primer nivel.',
     precio: 'Precios promocionales de lanzamiento segunda etapa.',
     avance: 50,
     lotes: {
