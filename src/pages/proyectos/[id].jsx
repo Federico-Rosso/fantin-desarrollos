@@ -3,6 +3,7 @@ import Head from 'next/head';
 import fs from 'fs';
 import path from 'path';
 import socialMeta from '../../components/SocialMeta';
+import { organizationLd, proyectoLd, jsonLdScript } from '../../lib/structuredData';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -199,6 +200,8 @@ export default function ProyectoPage({ proyecto, ogImage }) {
           image: ogImage || proyecto.imagen,
           path: `/proyectos/${proyecto.id}`,
         })}
+        {jsonLdScript('org', organizationLd())}
+        {jsonLdScript('proyecto', proyectoLd(proyecto))}
         <meta name="theme-color" content="#0E0E0E" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

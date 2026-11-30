@@ -2,6 +2,7 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import Head from 'next/head';
 import socialMeta from '../components/SocialMeta';
+import { organizationLd, jsonLdScript } from '../lib/structuredData';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import Portfolio from '../components/Portfolio';
@@ -26,6 +27,7 @@ export default function Home() {
           image: "/og/home.jpg",
           path: "/",
         })}
+        {jsonLdScript('org', organizationLd())}
         <meta name="theme-color" content="#1e3310" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
