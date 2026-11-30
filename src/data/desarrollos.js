@@ -13,7 +13,7 @@ export const desarrollos = [
     lifecycle: 'activo',
     badge: 'Pre-venta Etapa 1',
     ubicacionTitulo: 'Una ubicación con futuro y proyección',
-    imagen: '/proyectos/fincas-ros/1.webp',
+    imagen: '/proyectos/fincas-ros/dji-0057.webp',
     logo: '/logos/fincas-ros.webp',
     logoCard: '/logos/fincas-ros-iso.png',
     subtituloHero:
@@ -42,6 +42,16 @@ export const desarrollos = [
     ubicacionDescripcion:
       'Fincas Ros se emplaza en Ibarlucea, combinando la tranquilidad del entorno natural con un acceso ágil a los principales corredores de la región. El proyecto se encuentra en una zona de alta revalorización, impulsada por la futura pavimentación de la Ruta 59, una obra clave que conectará Funes con Ibarlucea en los próximos años, garantizando una accesibilidad inmejorable.',
     fotos: [
+      '/proyectos/fincas-ros/dji-0057.webp',
+      '/proyectos/fincas-ros/dji-0058.webp',
+      '/proyectos/fincas-ros/dji-0059.webp',
+      '/proyectos/fincas-ros/dji-0050.webp',
+      '/proyectos/fincas-ros/dji-0051.webp',
+      '/proyectos/fincas-ros/dji-0052.webp',
+      '/proyectos/fincas-ros/dji-0053.webp',
+      '/proyectos/fincas-ros/dji-0054.webp',
+      '/proyectos/fincas-ros/dji-0055.webp',
+      '/proyectos/fincas-ros/dji-0056.webp',
       '/proyectos/fincas-ros/1.webp',
       '/proyectos/fincas-ros/2.webp',
       '/proyectos/fincas-ros/3.webp',
