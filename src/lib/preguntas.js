@@ -21,7 +21,11 @@ export function preguntasDe(proyecto) {
       { q: `¿Cómo se financia un lote en ${nombre}?`, a: `${datos.financiacion}, con financiación propia de Fantín Desarrollos.` },
       { q: `¿De qué tamaño son los lotes?`, a: `${datos.superficieLotes}.` },
       { q: '¿Cuándo es la posesión?', a: `${datos.posesion}.` },
-      { q: '¿Se pagan expensas?', a: `${datos.expensas}: es un ${minuscula(datos.tipoBarrio)}.` },
+      { q: '¿Se pagan expensas?', a: `${datos.expensas}${datos.sectorPrivado ? ' en el barrio abierto' : `: es un ${minuscula(datos.tipoBarrio)}`}.` },
+      {
+        q: `¿${nombre} es un barrio abierto o privado?`,
+        a: `Es un ${minuscula(datos.tipoBarrio)}.${datos.sectorPrivado ? ` ${datos.sectorPrivado}.` : ''}`,
+      },
     );
   }
   if (proyecto.servicios?.length) {

@@ -198,7 +198,8 @@ export default function ProyectoPage({ proyecto, ogImage }) {
     ? [
         { label: 'Financiación', value: datos.financiacion },
         { label: 'Posesión', value: datos.posesion },
-        { label: 'Expensas', value: datos.expensas },
+        { label: 'Expensas', value: datos.sectorPrivado ? `${datos.expensas} en el barrio abierto` : datos.expensas },
+        ...(datos.sectorPrivado ? [{ label: 'Barrio privado', value: datos.sectorPrivado }] : []),
         { label: 'Distancias', value: datos.distancias },
       ]
     : [];
@@ -318,7 +319,7 @@ export default function ProyectoPage({ proyecto, ogImage }) {
             <h2 className="font-heading text-2xl font-black tracking-tight text-tech-white sm:text-3xl">
               Lotes en {proyecto.ubicacion} con financiación propia
             </h2>
-            <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <dl className={`mt-6 grid gap-4 sm:grid-cols-2 ${condiciones.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
               {condiciones.map((c) => (
                 <div key={c.label} className="rounded-xl border border-premium-line bg-premium-gray p-5">
                   <dt className="font-sans text-xs uppercase tracking-wider text-premium-muted">{c.label}</dt>
