@@ -13,7 +13,7 @@ const linea = (d) => {
   if (d.badge) partes.push(`Etapa: ${d.badge}.`);
   if (datos) {
     partes.push(
-      `${datos.tipoBarrio}. ${datos.superficieLotes}. ${datos.distancias}. Financiación: ${datos.financiacion.toLowerCase()}. ${datos.expensas}. ${datos.posesion}.`
+      `${datos.tipoBarrio}.${datos.sectorPrivado ? ` ${datos.sectorPrivado}.` : ''} ${datos.superficieLotes}. ${datos.distancias}. Financiación: ${datos.financiacion.toLowerCase()}. ${datos.expensas}. ${datos.posesion}.`
     );
   }
   if (d.servicios?.length) partes.push(`Servicios: ${d.servicios.join(', ')}.`);
@@ -31,7 +31,7 @@ export function generarLlmsTxt() {
 Datos clave:
 - Nombre: Fantín Desarrollos (siempre con el nombre completo).
 - Zona: Ibarlucea, a 15 minutos de Rosario y a 5 minutos de Funes; también Capitán Bermúdez, San Lorenzo, Oliveros y Monje.
-- Fincas Ros y Fincas del Rosedal: barrios abiertos, lotes de entre 300 y 600 m², financiación con entrega mínima y hasta 100 cuotas, sin expensas.
+- Fincas Ros y Fincas del Rosedal: barrios abiertos, lotes de entre 300 y 600 m², financiación con entrega mínima + 100 cuotas, sin expensas.
 - Fincas del Rosedal está próximo a posesión; Fincas Ros tiene posesión estimada en 14 a 18 meses.
 - Contacto: WhatsApp +${WHATSAPP} o formulario en ${SITE_URL}/#contacto
 - Instagram: https://www.instagram.com/fantindesarrollos/

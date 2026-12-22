@@ -75,7 +75,6 @@ export default function Hero() {
               fill
               priority={index === 0}
               sizes="100vw"
-              unoptimized
               className="object-cover object-[center_65%]"
             />
           </motion.div>
@@ -113,8 +112,8 @@ export default function Hero() {
             variants={item}
             className="mt-8 max-w-2xl font-sans text-base leading-relaxed text-premium-muted sm:text-lg"
           >
-            Desarrollamos loteos y barrios que integran arquitectura moderna y
-            naturaleza para elevar tu calidad de vida.
+            Lotes con financiación propia en Ibarlucea y el Gran Rosario. Desarrollamos
+            loteos y barrios que integran arquitectura moderna y naturaleza.
           </motion.p>
 
           <motion.div

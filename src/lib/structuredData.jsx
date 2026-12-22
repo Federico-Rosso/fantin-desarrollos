@@ -136,6 +136,18 @@ export function proyectoLd(proyecto) {
   };
 }
 
+export function faqLd(preguntas) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: preguntas.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  };
+}
+
 // Para insertar en <Head>: {jsonLdScript('org', organizationLd())}
 export function jsonLdScript(key, data) {
   return (

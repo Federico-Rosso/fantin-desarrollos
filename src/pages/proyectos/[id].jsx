@@ -3,7 +3,10 @@ import Head from 'next/head';
 import fs from 'fs';
 import path from 'path';
 import socialMeta from '../../components/SocialMeta';
-import { organizationLd, proyectoLd, jsonLdScript } from '../../lib/structuredData';
+import { preguntasDe, seoDe } from '../../lib/preguntas';
+import { datosClave } from '../../data/datosClave';
+import { organizationLd, proyectoLd, faqLd, jsonLdScript } from '../../lib/structuredData';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -188,20 +191,33 @@ export default function ProyectoPage({ proyecto, ogImage }) {
     { label: 'Etapa comercial', value: etapaComercialValue, accent: false },
     { label: 'Dimensiones', value: dimensionesValue, accent: true },
   ];
+  const datos = datosClave[proyecto.id];
+  const seo = seoDe(proyecto);
+  const preguntas = preguntasDe(proyecto);
+  const condiciones = datos
+    ? [
+        { label: 'Financiación', value: datos.financiacion },
+        { label: 'Posesión', value: datos.posesion },
+        { label: 'Expensas', value: datos.sectorPrivado ? `${datos.expensas} en el barrio abierto` : datos.expensas },
+        ...(datos.sectorPrivado ? [{ label: 'Barrio privado', value: datos.sectorPrivado }] : []),
+        { label: 'Distancias', value: datos.distancias },
+      ]
+    : [];
 
   return (
     <>
       <Head>
-        <title>{`${proyecto.nombre} | Fantín Desarrollos`}</title>
-        <meta name="description" content={proyecto.descripcion} />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
         {socialMeta({
-          title: `${proyecto.nombre} | Fantín Desarrollos`,
-          description: proyecto.descripcion,
+          title: seo.title,
+          description: seo.description,
           image: ogImage || proyecto.imagen,
           path: `/proyectos/${proyecto.id}`,
         })}
         {jsonLdScript('org', organizationLd())}
         {jsonLdScript('proyecto', proyectoLd(proyecto))}
+        {jsonLdScript('preguntas', faqLd(preguntas))}
         <meta name="theme-color" content="#0E0E0E" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -212,13 +228,13 @@ export default function ProyectoPage({ proyecto, ogImage }) {
         {/* HERO — minimalista: solo el logo dinámico centrado sobre la imagen */}
         <section className="relative flex h-[80vh] min-h-[520px] w-full items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <img
+            <Image
               src={proyecto.imagen || '/placeholder.svg'}
               alt={`Desarrollo ${proyecto.nombre} en ${proyecto.ubicacion}`}
+              fill
+              priority
+              sizes="100vw"
               style={{ objectPosition: proyecto.focos?.[proyecto.imagen] }}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
               className={`h-full w-full object-cover ${
                 isActivo ? 'brightness-[0.5]' : 'brightness-[0.45] grayscale-[0.4]'
               }`}
@@ -246,7 +262,7 @@ export default function ProyectoPage({ proyecto, ogImage }) {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 mt-16 flex flex-col items-center px-6 text-center"
           >
-            <h1 className="sr-only">{proyecto.nombre}</h1>
+            <h1 className="sr-only">{`${proyecto.nombre}, desarrollo en ${proyecto.ubicacion}`}</h1>
             {proyecto.logo ? (
               <img
                 src={proyecto.logo || '/placeholder.svg'}
@@ -296,6 +312,23 @@ export default function ProyectoPage({ proyecto, ogImage }) {
             ))}
           </div>
         </section>
+
+        {/* CONDICIONES — datos comerciales confirmados (datosClave.js) */}
+        {condiciones.length > 0 && (
+          <section className="mx-auto w-full max-w-7xl px-6 pt-16 sm:px-10">
+            <h2 className="font-heading text-2xl font-black tracking-tight text-tech-white sm:text-3xl">
+              Lotes en {proyecto.ubicacion} con financiación propia
+            </h2>
+            <dl className={`mt-6 grid gap-4 sm:grid-cols-2 ${condiciones.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
+              {condiciones.map((c) => (
+                <div key={c.label} className="rounded-xl border border-premium-line bg-premium-gray p-5">
+                  <dt className="font-sans text-xs uppercase tracking-wider text-premium-muted">{c.label}</dt>
+                  <dd className="mt-2 font-sans text-base font-semibold leading-snug text-tech-white">{c.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
         {/* PLANO DEL DESARROLLO — solo si el proyecto tiene masterplan */}
         {proyecto.masterplan && (
@@ -452,12 +485,13 @@ export default function ProyectoPage({ proyecto, ogImage }) {
                       }
                       className={`group relative cursor-pointer overflow-hidden rounded-xl border border-premium-line focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green ${extraClass}`}
                     >
-                      <img
+                      <Image
                         src={proyecto.fotos[i] || '/placeholder.svg'}
+                        width={i === 0 ? 1200 : 640}
+                        height={i === 0 ? 800 : 427}
+                        sizes={i === 0 ? '(min-width: 640px) 66vw, 100vw' : '(min-width: 640px) 33vw, 50vw'}
                         style={{ objectPosition: proyecto.focos?.[proyecto.fotos[i]] }}
-                        alt={`${proyecto.nombre} — foto ${i + 1}`}
-                        loading="lazy"
-                        decoding="async"
+                        alt={`${proyecto.nombre}, ${proyecto.ubicacion}: foto ${i + 1}`}
                         className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${imgHeightClass}`}
                       />
                       {showRestantes && restantes > 0 ? (
@@ -608,6 +642,21 @@ export default function ProyectoPage({ proyecto, ogImage }) {
               )}
             </div>
           </div>
+        </section>
+
+        {/* PREGUNTAS FRECUENTES */}
+        <section className="mx-auto mt-24 w-full max-w-7xl px-6 sm:px-10">
+          <h2 className="font-heading text-3xl font-black tracking-tight text-tech-white sm:text-4xl">
+            Preguntas frecuentes sobre {proyecto.nombre}
+          </h2>
+          <dl className="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
+            {preguntas.map(({ q, a }) => (
+              <div key={q}>
+                <dt className="font-sans text-base font-semibold text-tech-white">{q}</dt>
+                <dd className="mt-2 font-sans text-sm leading-relaxed text-premium-muted">{a}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </main>
 

@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import ProjectCard from './ProjectCard';
 import { desarrollos } from '../data/desarrollos';
@@ -10,14 +9,10 @@ const grid = {
 };
 
 export default function Portfolio() {
-  const router = useRouter();
-
   const enComercializacion = useMemo(
     () => desarrollos.filter((d) => d.lifecycle === 'activo'),
     [],
   );
-
-  const onSelect = (p) => router.push(`/proyectos/${p.id}`);
 
   const renderGrupo = (proyectos) => (
     <motion.div
@@ -29,7 +24,7 @@ export default function Portfolio() {
     >
       {proyectos.map((proyecto) => (
         <motion.div key={proyecto.id}>
-          <ProjectCard proyecto={proyecto} onSelect={onSelect} />
+          <ProjectCard proyecto={proyecto} />
         </motion.div>
       ))}
     </motion.div>

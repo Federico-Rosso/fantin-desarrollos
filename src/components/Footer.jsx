@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { desarrollos } from '../data/desarrollos';
 import { FaInstagram, FaFacebookF, FaYoutube } from 'react-icons/fa';
 
 const socials = [
@@ -63,6 +64,32 @@ export default function Footer({ bgClass = 'bg-premium-black' }) {
 
           <div className="flex flex-col gap-4">
             <span className="font-sans text-xs font-semibold uppercase tracking-widest text-premium-muted">
+              Desarrollos
+            </span>
+            {desarrollos.map((d) => (
+              <Link
+                key={d.id}
+                href={`/proyectos/${d.id}`}
+                className="font-sans text-sm text-tech-white/90 transition-colors duration-300 hover:text-primary-green"
+              >
+                {d.nombre}, {d.ubicacion}
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <span className="font-sans text-xs font-semibold uppercase tracking-widest text-premium-muted">
+              Contacto
+            </span>
+            <a
+              href="https://wa.me/5493412553096"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-sans text-sm text-tech-white/90 transition-colors duration-300 hover:text-primary-green"
+            >
+              WhatsApp +54 9 341 255-3096
+            </a>
+            <span className="mt-4 font-sans text-xs font-semibold uppercase tracking-widest text-premium-muted">
               Seguinos
             </span>
             <div className="flex gap-3">

@@ -1,4 +1,6 @@
 import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
@@ -7,28 +9,30 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 
-export default function ProjectCard({ proyecto, onSelect }) {
+// Es un enlace de verdad (antes era un botón): así Google llega a cada desarrollo desde la home.
+const MotionLink = motion(Link);
+
+export default function ProjectCard({ proyecto }) {
   if (!proyecto) return null;
 
   const isActivo = proyecto.lifecycle === 'activo';
   const cardLogo = proyecto.logoCard || proyecto.logo;
 
   return (
-    <motion.button
-      type="button"
+    <MotionLink
+      href={`/proyectos/${proyecto.id}`}
       layout
       variants={item}
-      onClick={() => onSelect?.(proyecto)}
       className="group relative block h-[24rem] w-full overflow-hidden rounded-2xl border border-premium-line bg-premium-gray text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-green sm:h-[26rem]"
     >
       {/* Image */}
       <div className="absolute inset-0">
-        <img
+        <Image
           src={proyecto.imagen || '/placeholder.svg'}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           style={{ objectPosition: proyecto.focos?.[proyecto.imagen] }}
           alt={`Desarrollo ${proyecto.nombre} en ${proyecto.ubicacion}`}
-          loading="lazy"
-          decoding="async"
           className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
             isActivo ? '' : 'grayscale-[0.65] contrast-[0.9] brightness-90'
           }`}
@@ -83,6 +87,6 @@ export default function ProjectCard({ proyecto, onSelect }) {
           </div>
         </div>
       </div>
-    </motion.button>
+    </MotionLink>
   );
 }
