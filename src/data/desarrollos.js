@@ -78,7 +78,7 @@ export const desarrollos = [
     videoId: '2rDtF2DeORo',
     nombre: 'Fincas del Rosedal',
     ubicacion: 'Ibarlucea',
-    dimensiones: 'Consultar dimensiones',
+    dimensiones: 'Lotes de 300 a 600 m²',
     lifecycle: 'activo',
     badge: 'Etapa 2 en Comercialización',
     ubicacionTitulo: 'Cerca de todo lo que necesitás',
@@ -128,7 +128,7 @@ export const desarrollos = [
       '/fincas-rosedal/dji-0019.webp',
       '/fincas-rosedal/dji-0020.webp',
     ],
-    masterplan: '/planos/fincas-rosedal.svg',
+    masterplan: '/planos/fincas-rosedal.webp',
   },
   {
     id: 'cinco-lagos',
@@ -245,7 +245,7 @@ export const desarrollos = [
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/DJI_0493-aJu0Ry8TdiBGANVDgsIy1joB4y10da.jpg',
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/DJI_0500-KFPtZ2o5wGHknUVzhplefeowMbCPUF.jpg',
     ],
-    masterplan: '/planos/terranova.png',
+    masterplan: '/planos/terranova.webp',
     mapQuery: 'Barrio abierto Terranova, Capitán Bermúdez, Santa Fe',
   },
   {
@@ -295,7 +295,7 @@ export const desarrollos = [
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/carrousel_fincas_3-Zl6wz7e0oqVP4WvEUEDpdVLhI3ipnB.webp',
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/carrousel_fincas_4-sj1S69MAaAitSJpTo9lPMNpgeU9gUc.webp',
     ],
-    masterplan: '/planos/fincas-ibarlucea.png',
+    masterplan: '/planos/fincas-ibarlucea.webp',
   },
   {
     id: 'carcaraes',
@@ -376,7 +376,7 @@ export const desarrollos = [
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Carcaraes%20%2882%29-0Ci2p6YeaI5uqQWBjiIzCv7o2PZDaK.jpg',
     ],
     coords: { lat: -32.4785731, lng: -60.8557778 },
-    masterplan: '/planos/carcaraes.svg',
+    masterplan: '/planos/carcaraes.webp',
   },
 
   {

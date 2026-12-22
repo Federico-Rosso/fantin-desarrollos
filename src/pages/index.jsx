@@ -16,14 +16,14 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Fantín Desarrollos | 27 años entregando lo que prometemos</title>
+        <title>Lotes en Ibarlucea y Gran Rosario | Fantín Desarrollos</title>
         <meta
           name="description"
-          content="Loteos, barrios y desarrollos urbanos donde la naturaleza y la arquitectura moderna se encuentran en equilibrio. 27 años entregando lo que prometemos."
+          content="Lotes con financiación propia en Ibarlucea, a 15 minutos de Rosario: entrega mínima y hasta 100 cuotas. 27 años entregando lo que prometemos."
         />
         {socialMeta({
-          title: "Fantín Desarrollos | 27 años entregando lo que prometemos",
-          description: "Loteos, barrios y desarrollos urbanos donde la naturaleza y la arquitectura moderna se encuentran en equilibrio. 27 años entregando lo que prometemos.",
+          title: "Lotes en Ibarlucea y Gran Rosario | Fantín Desarrollos",
+          description: "Lotes con financiación propia en Ibarlucea, a 15 minutos de Rosario: entrega mínima y hasta 100 cuotas. 27 años entregando lo que prometemos.",
           image: "/og/home.jpg",
           path: "/",
         })}
